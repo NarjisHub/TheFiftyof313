@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light text-normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narjis Hub Camp Guide</title>
+
+  <style>
+    :root {
+      --bg: #fff5fb;
+      --bg2: #ffe7f5;
+      --surface: rgba(255,255,255,0.94);
+      --surface-2: #ffffff;
+      --text: #33182b;
+      --muted: #7b5b70;
+      --line: rgba(164, 56, 123, 0.15);
+      --pink1: #be185d;
+      --pink2: #db2777;
+      --pink3: #f472b6;
+      --purple: #7e22ce;
+      --gold: #f5c542;
+      --navy: #07194a;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --warning-bg: #fff7ed;
+      --warning-text: #9a3412;
+      --danger-bg: #fff1f2;
+      --danger-text: #be123c;
+      --shadow: 0 12px 30px rgba(190, 24, 93, 0.13);
+      --shadow-soft: 0 8px 20px rgba(126, 34, 206, 0.10);
+      --radius: 18px;
+    }
+
+    html.theme-dark {
+      --bg: #170716;
+      --bg2: #2a0d24;
+      --surface: rgba(45, 18, 42, 0.92);
+      --surface-2: #35132f;
+      --text: #fff7fb;
+      --muted: #f0c8df;
+      --line: rgba(255,255,255,0.10);
+      --warning-bg: rgba(154, 52, 18, 0.25);
+      --warning-text: #fed7aa;
+      --danger-bg: rgba(190, 18, 60, 0.20);
+      --danger-text: #fecdd3;
+      --success-bg: rgba(4, 120, 87, 0.22);
+      --success-text: #bbf7d0;
+      --shadow: 0 14px 34px rgba(0,0,0,.35);
+      --shadow-soft: 0 10px 26px rgba(0,0,0,.28);
+    }
+
+    html.text-large { font-size: 18px; }
+    html.text-normal { font-size: 16px; }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(244,114,182,.25), transparent 34%),
+        radial-gradient(circle at top right, rgba(126,34,206,.14), transparent 30%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 24px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy), #0b2b6f);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(245,197,66,.35);
+    }
+
+    .brand h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.05; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-weight: 700; font-size: .9rem; }
+
+    h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 2.25rem); }
+    h3 { margin: 0; font-size: 1.08rem; }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .hero {
+      margin: 18px 0 24px;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(190,24,93,.96), rgba(219,39,119,.94), rgba(126,34,206,.92)),
+        url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white' fill-opacity='.08'%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Ccircle cx='190' cy='80' r='15'/%3E%3Ccircle cx='95' cy='175' r='12'/%3E%3Cpath d='M120 30l14 30 32 5-23 23 5 32-28-15-29 15 6-32-23-23 32-5z'/%3E%3C/g%3E%3C/svg%3E");
+      color: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      padding: clamp(18px, 4vw, 34px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: .78rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 6vw, 5rem);
+      line-height: .98;
+      margin: 0;
+    }
+
+    .hero-desc {
+      margin-top: 16px;
+      max-width: 760px;
+      color: rgba(255,255,255,.93);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .hero-info {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-chip {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      padding: 13px;
+      font-weight: 800;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .nav-pill {
+      padding: 13px 12px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.14);
+      font-weight: 800;
+      transition: .2s ease;
+      border: 1px solid rgba(255,255,255,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 52px;
+    }
+
+    .nav-pill:hover { background: rgba(255,255,255,.24); transform: translateY(-1px); }
+
+    .stack { display: grid; gap: 14px; padding-bottom: 10px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-header {
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--pink1), var(--pink2), var(--purple));
+    }
+
+    .card-header.soft { background: linear-gradient(90deg, #ec4899, #f472b6); }
+    .card-header.dark { background: linear-gradient(90deg, var(--navy), #17306f); }
+    .card-header.gold { background: linear-gradient(90deg, #9f6b00, #d99a00); }
+
+    .card-body { padding: 18px; }
+
+    .summary-grid, .two-col, .three-col {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .info-box, .grid-item, .menu-box, .objective-item {
+      background: color-mix(in srgb, var(--surface-2) 94%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+      font-weight: 750;
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 5px;
+    }
+
+    .value { font-size: 1rem; font-weight: 900; }
+
+    .notice {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .notice.warning { background: var(--warning-bg); color: var(--warning-text); }
+    .notice.danger { background: var(--danger-bg); color: var(--danger-text); }
+    .notice.success { background: var(--success-bg); color: var(--success-text); }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .schedule-item {
+      background: color-mix(in srgb, var(--surface-2) 95%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 10px;
+    }
+
+    .schedule-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .schedule-time, .schedule-location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      min-height: 42px;
+      text-align: center;
+    }
+
+    .schedule-time { color: var(--pink1); }
+    .schedule-location { color: var(--purple); }
+
+    .schedule-activity { font-size: 1rem; font-weight: 800; line-height: 1.45; }
+
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface-2); min-width: 640px; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: linear-gradient(90deg, var(--pink1), var(--pink2)); color: #fff; }
+    tr:last-child td { border-bottom: none; }
+
+    .food-sections { display: grid; gap: 16px; }
+    .food-day-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--surface-2) 96%, transparent);
+      box-shadow: var(--shadow-soft);
+    }
+    .food-day-head {
+      background: linear-gradient(90deg, var(--pink1), var(--pink2), var(--purple));
+      color: #fff;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+    .food-day-body { padding: 16px; display: grid; gap: 12px; }
+    .meal-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .meal-title {
+      padding: 12px 14px;
+      font-weight: 900;
+      background: color-mix(in srgb, var(--pink3) 18%, var(--surface-2));
+      border-bottom: 1px solid var(--line);
+    }
+    .meal-content { padding: 14px; font-weight: 750; line-height: 1.65; }
+
+    ul.clean { margin: 10px 0 0; padding-left: 20px; }
+    ul.clean li { margin: 8px 0; }
+
+    .footer-space { height: 34px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .summary-grid, .three-col, .two-col, .schedule-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 16px, 1000px); }
+      .topbar-inner { align-items: flex-start; }
+      .brand-mark { width: 46px; height: 46px; }
+      .controls, .btn { width: 100%; }
+      .hero-grid { padding: 14px; }
+      .hero-info, .nav-grid, .schedule-meta { grid-template-columns: 1fr; }
+      .card-body { padding: 10px; }
+      .card-header { padding: 12px; }
+      .info-box, .grid-item, .menu-box, .schedule-item { padding: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">🌸</div>
+        <div>
+          <h1>Narjis Hub Camp Guide</h1>
+          <p>The Fifty of 313 • Girls Camp</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="themeToggle">🌙 / ☀️ Dark • Light</button>
+        <button class="btn" id="textToggle">🔎 Normal • Large</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Narjis Hub</div>
+          <h2 class="hero-title">The Fifty of 313</h2>
+          <p class="hero-desc">
+            A clean, mobile-friendly camp information page for parents and participants, including camp details,
+            deadlines, transportation, objectives, daily schedule, food menu, rules, and packing list.
+          </p>
+
+          <div class="hero-info">
+            <div class="hero-chip">📅 June 5–7, 2026</div>
+            <div class="hero-chip">📍 YMCA Camp</div>
+            <div class="hero-chip">🚌 Departure: 11:00 AM</div>
+            <div class="hero-chip">🏁 Return: 4:00 PM</div>
+          </div>
+        </div>
+
+        <div class="nav-grid">
+          <a class="nav-pill" href="#overview">🌸 Overview</a>
+          <a class="nav-pill" href="#deadlines">⏰ Deadlines</a>
+          <a class="nav-pill" href="#team">👥 Team</a>
+          <a class="nav-pill" href="#transportation">🚐 Transportation</a>
+          <a class="nav-pill" href="#objectives">🎯 Objectives</a>
+          <a class="nav-pill" href="#friday">📅 Friday</a>
+          <a class="nav-pill" href="#saturday">☀️ Saturday</a>
+          <a class="nav-pill" href="#sunday">🌿 Sunday</a>
+          <a class="nav-pill" href="#food">🍽️ Food Menu</a>
+          <a class="nav-pill" href="#rules">📌 Rules</a>
+          <a class="nav-pill" href="#packing">🎒 Packing List</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card" id="overview">
+        <div class="card-header">
+          <span style="font-size:1.8rem">🌸</span>
+          <h2>Camp Overview</h2>
+        </div>
+        <div class="card-body">
+          <div class="summary-grid">
+            <div class="info-box"><span class="label">Camp Name</span><div class="value">The Fifty of 313</div></div>
+            <div class="info-box"><span class="label">Start Date</span><div class="value">06-05-2026</div></div>
+            <div class="info-box"><span class="label">Ending Date</span><div class="value">06-07-2026</div></div>
+            <div class="info-box"><span class="label">Campsite</span><div class="value">YMCA</div></div>
+          </div>
+
+          <div class="two-col" style="margin-top:10px;">
+            <div class="info-box"><span class="label">Departure Place</span><div class="value">Taha Foundation</div></div>
+            <div class="info-box"><span class="label">Departure Address</span><div class="value">7506 Inkster Rd, Dearborn Heights, MI 48127</div></div>
+            <div class="info-box"><span class="label">Camp Address</span><div class="value">6225 N 39th St, Augusta, MI 49012</div></div>
+            <div class="info-box"><span class="label">Assembly / Departure</span><div class="value">10:15 AM assembly • 11:00 AM departure</div></div>
+            <div class="info-box"><span class="label">Arrival to Camp</span><div class="value">1:00 PM</div></div>
+            <div class="info-box"><span class="label">Sunday Departure / Return</span><div class="value">2:00 PM departure • 4:00 PM return</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="deadlines">
+        <div class="card-header soft">
+          <span style="font-size:1.8rem">⏰</span>
+          <h2>Important Deadlines & Salaat Time</h2>
+        </div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="info-box"><span class="label">Waivers Due Date</span><div class="value">05-20-2026</div></div>
+            <div class="info-box"><span class="label">Bag Drop Off Date</span><div class="value">Thursday 06-04-2026</div></div>
+            <div class="info-box"><span class="label">Bag Drop Off Location</span><div class="value">25843 Hass, Dearborn Heights, MI 48127</div></div>
+            <div class="info-box"><span class="label">Bag Drop Off Time</span><div class="value">4:00 PM – 6:00 PM</div></div>
+          </div>
+
+          <div class="three-col" style="margin-top:10px;">
+            <div class="info-box"><span class="label">Fajr</span><div class="value">4:06 AM</div></div>
+            <div class="info-box"><span class="label">Duhur</span><div class="value">1:34 PM</div></div>
+            <div class="info-box"><span class="label">Maghrib</span><div class="value">9:21 PM</div></div>
+          </div>
+
+          <div class="notice warning">
+            Please make sure waivers are completed before the deadline and bags are dropped off during the listed time.
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="team">
+        <div class="card-header">
+          <span style="font-size:1.8rem">👥</span>
+          <h2>Camp Leadership Team</h2>
+        </div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="grid-item"><span class="label">Camp Master</span>Hawraa Abdallah</div>
+            <div class="grid-item"><span class="label">Camp Committee</span>Hoda Farran, Noura Farran, Batoul Alhage, Israa Noureddine</div>
+            <div class="grid-item"><span class="label">Education Representative</span>Hawraa Abdallah</div>
+            <div class="grid-item"><span class="label">Activities Representative</span>Batoul Alhage</div>
+            <div class="grid-item"><span class="label">Media Representative</span>Lana Nassar, Fatima Haidar, Noura Farran, Israa Noureddine</div>
+            <div class="grid-item"><span class="label">Logistics Representative</span>Hoda Farran, Israa Noureddine, Noura Farran</div>
+            <div class="grid-item"><span class="label">Kitchen Manager</span>Hajji Jumana and Hajji Fatima</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="transportation">
+        <div class="card-header dark">
+          <span style="font-size:1.8rem">🚐</span>
+          <h2>Transportation Plan</h2>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle #</th>
+                  <th>Driver</th>
+                  <th># of Occupant</th>
+                  <th>Name List</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Van 1</td><td>Hoda Farran</td><td>15</td><td></td></tr>
+                <tr><td>Van 2</td><td>Noura El-Farran</td><td>15</td><td></td></tr>
+                <tr><td>Van 3</td><td>Linda Nassar</td><td>15</td><td></td></tr>
+                <tr><td><strong>Total</strong></td><td></td><td><strong>45</strong></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="objectives">
+        <div class="card-header gold">
+          <span style="font-size:1.8rem">🎯</span>
+          <h2>Camp Objectives</h2>
+        </div>
+        <div class="card-body">
+          <div class="three-col">
+            <div class="objective-item">💗 To have fun</div>
+            <div class="objective-item">🧠 To develop skills</div>
+            <div class="objective-item">🤝 To carry out responsibilities</div>
+            <div class="objective-item">🌱 Learning values & accountability</div>
+            <div class="objective-item">✨ To build self confidence</div>
+            <div class="objective-item">👭 To develop teamwork</div>
+            <div class="objective-item">📚 To gain Islamic Knowledge</div>
+            <div class="objective-item">🕌 To advance Spiritually</div>
+            <div class="objective-item">⏳ To improve time management skills</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="friday">
+        <div class="card-header">
+          <span style="font-size:1.8rem">📅</span>
+          <h2>Friday (06/05/2026)</h2>
+        </div>
+        <div class="card-body">
+          <div class="schedule-grid">
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 10:15–11:00 AM</div><div class="schedule-location">📍 Taha Foundation</div></div><div class="schedule-activity">Gathering & loading bus</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 11:00 AM–1:00 PM</div><div class="schedule-location">📍 Road</div></div><div class="schedule-activity">Travel time</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 1:00–2:30 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Arrival, welcome, assign cabins + prayer (individual)</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 2:30–3:00 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Quick bite (Pizza)</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 3:05–3:30 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Opening ceremony</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 4:00–6:30 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Eid Al-Ghadeer Celebration</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 7:00–8:45 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Dinner and activity</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 9:15–9:50 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Jama3a prayer and Duaa</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 10:00 PM–12:00 AM</div><div class="schedule-location">📍 Dogwood & Leadership Lodge</div></div><div class="schedule-activity">Bonfire games / discussions</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="saturday">
+        <div class="card-header soft">
+          <span style="font-size:1.8rem">☀️</span>
+          <h2>Saturday (06/06/2026)</h2>
+        </div>
+        <div class="card-body">
+          <div class="schedule-grid">
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 4:05–5:00 AM</div><div class="schedule-location">📍 Leaders Lodge</div></div><div class="schedule-activity">Wudu & Salat / Dua’a</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 5:00–7:00 AM</div><div class="schedule-location">📍 Yurts / Free</div></div><div class="schedule-activity">Free time</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 7:00–8:00 AM</div><div class="schedule-location">📍 Near the Lake</div></div><div class="schedule-activity">Qahwi discussion</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 8:15–9:00 AM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Breakfast</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 9:00–9:45 AM</div><div class="schedule-location">📍 Free</div></div><div class="schedule-activity">Free time</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 9:50 AM–12:30 PM</div><div class="schedule-location">📍 Boating Site</div></div><div class="schedule-activity">Gather canoeing / kayak</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 12:30–1:15 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Rest / prayer time preparation</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 1:30–2:00 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Prayer time</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 2:00–3:00 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Lunch time</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 3:00–5:00 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Quranic session</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 5:14–8:00 PM</div><div class="schedule-location">📍 Recreation Center</div></div><div class="schedule-activity">Swimming / rock climbing</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 8:00–9:00 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Dinner</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 9:20–9:45 PM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Prayer and Duaa</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 10:00 PM–12:00 AM</div><div class="schedule-location">📍 Dogwood & Leadership Lodge</div></div><div class="schedule-activity">Bonfire games / discussions</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sunday">
+        <div class="card-header">
+          <span style="font-size:1.8rem">🌿</span>
+          <h2>Sunday (06/07/2026) • Group A</h2>
+        </div>
+        <div class="card-body">
+          <div class="schedule-grid">
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 4:05–5:00 AM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Wudu & Salat / Dua’a</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 5:00–7:00 AM</div><div class="schedule-location">📍 Yurts</div></div><div class="schedule-activity">Free time</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 7:00–8:00 AM</div><div class="schedule-location">📍 Yurts</div></div><div class="schedule-activity">Qahwi discussion</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 8:15–8:55 AM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Breakfast</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 9:00–9:30 AM</div><div class="schedule-location">📍 Packing Area</div></div><div class="schedule-activity">Packing and have stuff ready by the trailer to load</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 9:30–10:00 AM</div><div class="schedule-location">📍 Leadership Lodge</div></div><div class="schedule-activity">Loading the trailer</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 10:30 AM–12:30 PM</div><div class="schedule-location">📍 Archery Area</div></div><div class="schedule-activity">Archery</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 12:30–1:15 PM</div><div class="schedule-location">📍 Markham Space</div></div><div class="schedule-activity">Discussion with Hajji Hawraa</div></div>
+            <div class="schedule-item"><div class="schedule-meta"><div class="schedule-time">⏰ 1:30–2:00 PM</div><div class="schedule-location">📍 Markham Space</div></div><div class="schedule-activity">Prayer and departure</div></div>
+          </div>
+
+          <div class="notice success">
+            Expected return time: <strong>4:00 PM</strong>.
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="food">
+        <div class="card-header dark">
+          <span style="font-size:1.8rem">🍽️</span>
+          <h2>Food Menu</h2>
+        </div>
+        <div class="card-body">
+          <div class="food-sections">
+            <div class="food-day-card">
+              <div class="food-day-head">Friday</div>
+              <div class="food-day-body">
+                <div class="meal-card"><div class="meal-title">Lunch</div><div class="meal-content">Pizza & Mac & Cheese</div></div>
+                <div class="meal-card"><div class="meal-title">Dinner</div><div class="meal-content">Chicken Fajita, Meat Shawarma, Parsley Salad, Salad</div></div>
+              </div>
+            </div>
+
+            <div class="food-day-card">
+              <div class="food-day-head">Saturday</div>
+              <div class="food-day-body">
+                <div class="meal-card"><div class="meal-title">Breakfast</div><div class="meal-content">Manakeesh (Saj), Labneh, Foul (Fava Beans), Olives, Vegetable Servings</div></div>
+                <div class="meal-card"><div class="meal-title">Lunch</div><div class="meal-content">Chicken Burger + Coleslaw, Meat Burger + Coleslaw, French Fries, Salad</div></div>
+                <div class="meal-card"><div class="meal-title">Dinner</div><div class="meal-content">Chicken Drums + Kabse, Chicken Tawook + Kabse, Kafta with White Rice, French Fries, Salad</div></div>
+              </div>
+            </div>
+
+            <div class="food-day-card">
+              <div class="food-day-head">Sunday</div>
+              <div class="food-day-body">
+                <div class="meal-card"><div class="meal-title">Breakfast</div><div class="meal-content">Bagel + Cream Cheese, Labneh, Boiled Eggs, Cheese, Olives, Toast with Jam and Butter, Vegetable Servings</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice success">
+            All meat and chicken served are 100% halal (Hand-Slaughtered). Water, tea, and coffee will be available throughout the stay.
+          </div>
+
+          <div class="notice warning">
+            Beverages will be provided during mealtimes, including sparkling water, juice, and Faygo. No boycotted beverages will be served. Guests are welcome to bring their own drinks.
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="rules">
+        <div class="card-header">
+          <span style="font-size:1.8rem">📌</span>
+          <h2>Important Information & Rules</h2>
+        </div>
+        <div class="card-body">
+          <div class="three-col">
+            <div class="grid-item">🚭 Smoking / vaping are permitted only in designated areas.</div>
+            <div class="grid-item">📷 Photography is permitted only in designated areas.</div>
+            <div class="grid-item">🚫 Weapons are strictly prohibited.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="packing">
+        <div class="card-header soft">
+          <span style="font-size:1.8rem">🎒</span>
+          <h2>Essentials to Bring for Camping</h2>
+        </div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="grid-item">👚 Modest clothing — comfortable tops, long pants, abayas or long cardigans</div>
+            <div class="grid-item">👟 Comfortable shoes — sneakers or hiking shoes</div>
+            <div class="grid-item">🛏️ Sleeping bag or blanket</div>
+            <div class="grid-item">🧸 Pillow for sleeping</div>
+            <div class="grid-item">🛁 Towel for showering or swimming</div>
+            <div class="grid-item">🏊 Modest swimwear for swimming</div>
+            <div class="grid-item">🌙 Pajamas appropriate for shared spaces</div>
+            <div class="grid-item">🧥 Sweater or hoodie for cold nights</div>
+            <div class="grid-item">🪥 Toiletries — toothbrush, toothpaste, deodorant, hairbrush, etc.</div>
+            <div class="grid-item">🧼 Personal hygiene items — pads, wipes, tissues</div>
+            <div class="grid-item">🚰 Water bottle — water will be provided to refill</div>
+            <div class="grid-item">🔦 Flashlight or headlamp</div>
+            <div class="grid-item">🧴 Sunscreen and bug spray</div>
+            <div class="grid-item">🎒 Small backpack for daytime activities</div>
+            <div class="grid-item">🕌 Prayer mat if needed</div>
+            <div class="grid-item">🔋 Phone charger + power bank</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="avoid">
+        <div class="card-header dark">
+          <span style="font-size:1.8rem">🚫</span>
+          <h2>Items You Should Avoid Bringing</h2>
+        </div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="grid-item">💍 Expensive jewelry — easy to lose and unnecessary outdoors</div>
+            <div class="grid-item">🌸 Strong perfumes — can attract insects and animals</div>
+            <div class="grid-item">👜 Irreplaceable valuables like heirlooms, luxury bags, or sentimental items</div>
+            <div class="grid-item">👗 Fancy or delicate clothing — can get ruined easily</div>
+            <div class="grid-item">👠 High heels or dress shoes — unsafe on uneven ground</div>
+            <div class="grid-item">💻 Large electronics like laptops or tablets — unnecessary and risky to damage</div>
+            <div class="grid-item">🧳 Too many outfits — adds weight and clutter</div>
+          </div>
+
+          <div class="notice danger">
+            Please pack practically and label personal belongings whenever possible.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer-space"></div>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('narjisCampTheme');
+    const savedText = localStorage.getItem('narjisCampText');
+
+    if (savedTheme === 'dark') {
+      html.classList.remove('theme-light');
+      html.classList.add('theme-dark');
+    }
+
+    if (savedText === 'large') {
+      html.classList.remove('text-normal');
+      html.classList.add('text-large');
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const dark = html.classList.toggle('theme-dark');
+      html.classList.toggle('theme-light', !dark);
+      localStorage.setItem('narjisCampTheme', dark ? 'dark' : 'light');
+    });
+
+    document.getElementById('textToggle').addEventListener('click', () => {
+      const large = html.classList.toggle('text-large');
+      html.classList.toggle('text-normal', !large);
+      localStorage.setItem('narjisCampText', large ? 'large' : 'normal');
+    });
+  </script>
+</body>
+</html>
